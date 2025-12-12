@@ -6,7 +6,7 @@
 -->
 <html>
 	<head>
-		<title>Read Only by HTML5 UP</title>
+		<title>Đặng Lê Nguyên Hùng</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
@@ -33,7 +33,7 @@
 				<footer>
 					<ul class="icons">
 					<li><a href="https://github.com/hungbabe279-dotcom" class="icon brands fa-github"></a></li>
-					<li><a href="mailto:hungbabe279@gmail.com" class="icon solid fa-envelope"></a></li>
+					<li><a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox" class="icon solid fa-envelope"></a></li>
 					</ul>
 				</footer>
 			</section>
@@ -86,14 +86,16 @@
 											<div class="inner">
 												<h4>Hệ thống quản lý cửa hàng mỹ phẩm</h4>
 												<p>Ứng dụng quản lý cửa hàng mỹ phẩm — C#, Windows Forms, SQL Server. Hỗ trợ CRUD cho sản phẩm, nhân viên, khách hàng, hoá đơn.</p>
+												<a href="https://github.com/LqhResearch/Fast-Delivery-Service.git"  > link code github	</a>
 											</div>
 										</article>
 
 										<article>
 											<a href="#" class="image"><img src="images/pic02.jpg" alt="" /></a>
 											<div class="inner">
-												<h4>  AI Security & Governance </h4>
-												<p>Website tích hợp AI kiểm tra tin giả bằng text classification.</p>
+												<h4>  Game tích hợp AI </h4>
+												<p>Tích hợp các thuật toán AI vào trò chơi để đánh giá hiệu năng</p>
+												<a href="https://github.com/ntquang-0410/MazeSolverGame.git" >link code github</a>
 											</div>
 										</article>
 
@@ -115,7 +117,8 @@
 								<div class="container">
 									<h3>Liên hệ với tôi.</h3>
 									<p>Nếu bạn muốn trao đổi về dự án, hợp tác học tập hoặc có câu hỏi liên quan đến lập trình, mạng máy tính hay bảo mật, hãy liên hệ với tôi. Tôi luôn sẵn sàng kết nối và phản hồi trong thời gian sớm nhất.</p>
-									<form method="post" action="#">
+									<form id="contact-form" method="post" action="#">
+
 										<div class="row gtr-uniform">
 											<div class="col-6 col-12-xsmall"><input type="text" name="name" id="name" placeholder="Name" /></div>
 											<div class="col-6 col-12-xsmall"><input type="email" name="email" id="email" placeholder="Email" /></div>
@@ -484,6 +487,41 @@ print 'It took ' + i + ' iterations to sort the deck.';</code></pre>
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+
+											<!-- EmailJS Library -->
+						<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+			<script>
+			emailjs.init("7rtCyBREQ44_k3bC7");
+
+			const form = document.getElementById("contact-form");
+
+			form.addEventListener("submit", function (e) {
+				e.preventDefault();
+
+				emailjs
+				.send("service_pigub1l", "template_lpryqwv", {
+					name: document.getElementById("name").value,
+					email: document.getElementById("email").value,
+					title: document.getElementById("subject").value,
+					message: document.getElementById("message").value,
+				})
+				.then(
+					function () {
+					alert("Gửi thành công!");
+					form.reset();
+					},
+					function (error) {
+					alert("Gửi thất bại!");
+					console.log(error);
+					}
+				);
+			});
+			</script>
+
+
+
+				
+
 
 	</body>
 </html>
